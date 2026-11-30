@@ -13,6 +13,10 @@
 - 用现有结果做一张可投稿的对照图，按成稿大小检查单位、图例和区间。
 - 扮演评委，按原题审核这份 PDF，定位漏答、证据薄弱和附加交付件。
 
+## 自动迭代
+
+对允许 AI 参与的任务，可以先冻结验收，再让模型反复分析、求解、实算和复验。通过后检查冻结候选和最终证据。首次启动和中断续跑的命令见 [自主迭代解题与复验](.agents/skills/math-modeling-workflow/references/iteration.md)。
+
 ## 内容
 
 - 审题、基线、创新、验证、写稿与交付顺序。 [主工作流](.agents/skills/math-modeling-workflow/SKILL.md)
