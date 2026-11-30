@@ -4,9 +4,9 @@
 
 ## 开始使用
 
-打开本仓库后可调用 `$math-modeling-workflow`。也可以将 `.agents/skills/math-modeling-workflow/` 整个目录复制到其他项目的 `.agents/skills/` 下，或直接阅读工作流。 [Skill 入口](.agents/skills/math-modeling-workflow/SKILL.md)
+在以本仓库为工作目录的新会话中可调用 `$math-modeling-workflow`。也可以将 `.agents/skills/math-modeling-workflow/` 整个目录复制到其他项目的 `.agents/skills/` 下，或直接阅读工作流。 [Skill 入口](.agents/skills/math-modeling-workflow/SKILL.md)
 
-适合交给 Skill 的请求：
+适合交给 Skill 的请求包括以下几种。
 
 - 根据原题和当届说明，列出所有必交成果，给出做题顺序和最先要验证的假设。
 - 只复核第 2 问的预测划分、基线和误差口径，指出结论的证据边界。
@@ -20,5 +20,6 @@
 - 图表生成、摘要、指定交付件与评委复审。 [图表与论文](.agents/skills/math-modeling-workflow/references/writing-review.md)
 - 美赛、亚太杯、国赛的官方入口与获奖作品观察。 [赛事来源](.agents/skills/math-modeling-workflow/references/contest-sources.md)
 - 复制到实际工作中用的轻量记录和可选绘图配置。 [工作表](.agents/skills/math-modeling-workflow/assets/workbook.md) · [Matplotlib 样式](.agents/skills/math-modeling-workflow/assets/paper.mplstyle)
+- 不同题型的练习和复核。 [横州案例](.agents/skills/math-modeling-workflow/references/examples/hengzhou.md) · [预测与选址算例](.agents/skills/math-modeling-workflow/references/examples/other-problems.md) · [合并和复用验证](docs/reuse-review.md)
 
 本仓库由 `math-modeling-award` 的评委复审、表单与协作经验，结合 `math-modeling-contest` 的精简任务流程、实证核对与来源调研整理而成。实赛按当届赛事与赛道的规则确定使用范围。
