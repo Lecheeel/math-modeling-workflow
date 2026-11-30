@@ -33,6 +33,8 @@ python .agents/skills/math-modeling-workflow/scripts/run_loop.py --workspace ../
 
 使用同一个 `--name` 可续跑对应记录。复验中断时，续跑会先读已经保存的候选。换题或改变已冻结的验收标准时，用新名字启动。每个运行保存在项目内的 `.modeling-loop/<name>/`，默认名字为 `default`。运行状态、初始简述、验收计划和结果索引在 `state.json`。各轮产物和报告在其独立目录中。候选的主要文件会记录哈希，续用或终验时检查其内容是否改变。
 
+不同运行共用项目根目录的 `PROJECT_MEMORY.md`。需要补外部材料时，模型根据未完成项和下一项决定判断是否检索。可用 `--web-search off` 只使用已有来源。 [项目记忆与外部检索](project-memory-research.md)
+
 | 状态 | 含义 |
 |---|---|
 | `complete` | 通过开发检查与终验，终端和 `accepted` 指向可交付候选 |
@@ -40,5 +42,6 @@ python .agents/skills/math-modeling-workflow/scripts/run_loop.py --workspace ../
 | `stalled` / `round_limit` | 保留评审过的较好候选和未完成项 |
 | `final_unverified` | 保留证据已打开，当前冻结候选未通过终验 |
 | `error` | CLI、工具、结构化输出或文件检查异常，详情见运行状态或该调用日志 |
+| `interrupted` | 已保存可续跑进度，等候下一次启动 |
 
 脚本退出码为 0 时已通过终验，1 表示有未通过或待处理项，2 表示配置或运行出错。生成的运行记录可能含任务和数据片段，作为本地工作产物管理。

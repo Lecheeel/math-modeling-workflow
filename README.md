@@ -17,6 +17,8 @@
 
 对允许 AI 参与的任务，可以先冻结验收，再让模型反复分析、求解、实算和复验。通过后检查冻结候选和最终证据。首次启动和中断续跑的命令见 [自主迭代解题与复验](.agents/skills/math-modeling-workflow/references/iteration.md)。
 
+项目记忆 `PROJECT_MEMORY.md` 用于跨会话接手，保留当前进展、待办、跟踪和关键依据。模型根据这些记录和下一项决定判断是否需要联网找规则、方法或反证。 [项目记忆与外部检索](.agents/skills/math-modeling-workflow/references/project-memory-research.md)
+
 ## 内容
 
 - 审题、基线、创新、验证、写稿与交付顺序。 [主工作流](.agents/skills/math-modeling-workflow/SKILL.md)
