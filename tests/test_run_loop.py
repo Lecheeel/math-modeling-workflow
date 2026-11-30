@@ -1,5 +1,4 @@
 import contextlib
-import importlib.util
 import io
 import json
 from pathlib import Path
@@ -10,13 +9,11 @@ import unittest
 from unittest.mock import patch
 
 
-SCRIPT = (
-    Path(__file__).resolve().parents[1]
-    / ".agents" / "skills" / "math-modeling-workflow" / "scripts" / "run_loop.py"
-)
-SPEC = importlib.util.spec_from_file_location("modeling_loop", SCRIPT)
-runner = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(runner)
+ROOT = Path(__file__).resolve().parents[1]
+ADAPTER = ROOT / "harness" / "codex"
+sys.path.insert(0, str(ADAPTER))
+from modeling_loop import transport
+from modeling_loop.loop import Loop
 
 
 def research(status="skipped", note="Existing evidence suffices.", sources=()):
@@ -103,11 +100,11 @@ class LoopTests(unittest.TestCase):
             return 0
 
         with (
-            patch.object(runner.shutil, "which", return_value="codex"),
-            patch.object(runner, "run_codex", side_effect=substitute),
+            patch.object(transport.shutil, "which", return_value="codex"),
+            patch.object(transport, "run_codex", side_effect=substitute),
             contextlib.redirect_stdout(io.StringIO()),
         ):
-            result = runner.Loop(self.workspace, name, budget, 10, web_search).start(self.brief, resume)
+            result = Loop(self.workspace, name, budget, 10, web_search).start(self.brief, resume)
         self.assertIsNone(next(rounds, None), "Not all expected phases ran.")
         return result
 
@@ -142,15 +139,19 @@ class LoopTests(unittest.TestCase):
         self.assertEqual(self.calls[4][1]["feedback"]["issues"][0]["next_step"], "Add the required letter.")
 
     def test_reserved_test_failure_cannot_feed_back_even_if_flag_is_false(self):
+        final = audit("repair", [("answer", "pass"), ("test", "fail")], issue="Held-out result.")
+        final["summary"] = "Reserved value: 1234."
         self.assertEqual(self.run_with([
             ("plan", plan(("answer", "development"), ("test", "reserved"))),
             ("solve", solution()), ("review", audit("pass", [("answer", "pass")], comparison="first")),
-            ("final", audit("repair", [("answer", "pass"), ("test", "fail")], issue="Held-out result.")),
+            ("final", final),
         ]), 1)
         self.assertEqual(self.state["status"], "final_unverified")
         self.assertIsNone(self.state["accepted"])
         self.assertEqual(self.run_with([], resume=True), 1)
-        self.assertNotIn("Held-out result.", json.dumps(self.state))
+        for secret in ("Held-out result.", "Reserved value: 1234."):
+            self.assertNotIn(secret, json.dumps(self.state))
+            self.assertNotIn(secret, self.memory_file.read_text(encoding="utf-8"))
 
     def test_regression_does_not_replace_incumbent_and_stalls(self):
         specification = plan(("coverage", "development"), ("routing", "development"))
@@ -257,16 +258,26 @@ class LoopTests(unittest.TestCase):
         self.assertFalse(self.state.get("sources"))
         self.assertNotIn("file:", self.memory_file.read_text(encoding="utf-8"))
 
+    def test_original_cli_and_new_entry_show_same_help(self):
+        original = ROOT / ".agents" / "skills" / "math-modeling-workflow" / "scripts" / "run_loop.py"
+        outputs = [
+            subprocess.run([sys.executable, str(entry), "--help"], cwd=self.workspace,
+                           check=True, capture_output=True, text=True).stdout
+            for entry in (ADAPTER / "run_loop.py", original)
+        ]
+        self.assertEqual(*outputs)
+        self.assertIn("--resume", outputs[0])
+
     def test_process_receives_utf8_stdin_and_times_out(self):
         log = self.workspace / "process.log"
         python = [sys.executable, "-c"]
-        self.assertEqual(runner.run_codex(
+        self.assertEqual(transport.run_codex(
             [*python, "import sys; sys.stdout.buffer.write(sys.stdin.buffer.read())"],
             self.workspace, "可复算", log, 5,
         ), 0)
         self.assertEqual(log.read_text(encoding="utf-8"), "可复算")
         with self.assertRaises(subprocess.TimeoutExpired):
-            runner.run_codex([*python, "import time; time.sleep(30)"], self.workspace, "", log, 0.1)
+            transport.run_codex([*python, "import time; time.sleep(30)"], self.workspace, "", log, 0.1)
 
 
 if __name__ == "__main__":

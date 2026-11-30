@@ -1,0 +1,20 @@
+\tikzset{
+  workstep/.style={
+    draw=black!70, fill=black!4, rounded corners=2pt, align=center,
+    text width=27mm, minimum height=12mm, inner sep=3pt, font=\small
+  },
+  handoff/.style={-{Stealth[length=2mm]}, semithick},
+}
+\begin{tikzpicture}[node distance=9mm and 13mm]
+  \node[workstep] (input) {Demand and\\site coverage};
+  \node[workstep, right=of input] (feasible) {Check mandatory\\coverage};
+  \node[workstep, right=of feasible] (score) {Score feasible\\sites};
+  \node[workstep, below=of score] (verify) {Check ties and\\boundary cases};
+  \node[workstep, left=of verify] (recommend) {Recommend site\\and state conditions};
+  \draw[handoff] (input) -- (feasible);
+  \draw[handoff] (feasible) -- (score);
+  \draw[handoff] (score) -- (verify);
+  \draw[handoff] (verify) -- (recommend);
+  \draw[handoff, dashed] (recommend.west) -|
+    node[pos=.25, below, font=\scriptsize] {If the rule changes} (input.south);
+\end{tikzpicture}

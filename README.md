@@ -1,31 +1,30 @@
 # 数学建模竞赛工作流
 
-给参赛队和评阅者使用的一份中文 Skill。它覆盖从题面拆解到数据处理、建模、结果验证、图表和成稿复审。设计目标是让一位不了解项目的评委能定位每项答案、判断证据强弱，并看清作品的关键贡献。
+面向数学建模竞赛的审题、证据、图表、成稿和评审技能。用原题判断覆盖，用可复算的结果判断结论。把时间投入最可能改变答案的对照、数据或约束。
 
-## 开始使用
+## 选一个入口
 
-在以本仓库为工作目录的新会话中可调用 `$math-modeling-workflow`。也可以将 `.agents/skills/math-modeling-workflow/` 整个目录复制到其他项目的 `.agents/skills/` 下，或直接阅读工作流。 [Skill 入口](.agents/skills/math-modeling-workflow/SKILL.md)
+| 你要做什么 | Skill |
+|---|---|
+| 审题、处理数据、求解、反复复验或推进整道题 | [math-modeling-workflow](.agents/skills/math-modeling-workflow/SKILL.md) |
+| 用结果出证据图，画机制或方法示意，检查已有图表 | [math-modeling-figures](.agents/skills/math-modeling-figures/SKILL.md) |
+| 写论文、建议函或备忘录，插图、核交叉引用或按题面评审 | [math-modeling-paper](.agents/skills/math-modeling-paper/SKILL.md) |
 
-适合交给 Skill 的请求包括以下几种。
+复制需要的整份技能目录到所用工具支持的 Skills 路径。每份目录包含入口和按需参考资料。也可以在会话里请模型读取相应的 `SKILL.md`。在识别此仓库技能的 Codex 会话中，用 `$math-modeling-workflow` 等名称调用。 [Agent Skills 规范](https://agentskills.io/specification)
 
-- 根据原题和当届说明，列出所有必交成果，给出做题顺序和最先要验证的假设。
-- 只复核第 2 问的预测划分、基线和误差口径，指出结论的证据边界。
-- 用现有结果做一张可投稿的对照图，按成稿大小检查单位、图例和区间。
-- 扮演评委，按原题审核这份 PDF，定位漏答、证据薄弱和附加交付件。
+例如，“对照原题和当届规则，找出第三问的必交结果。先复算一条可用基线，再验证哪项假设会改变答案。”只做图时可以直接说，“用这份结果表画候选和基线的配对差值，给出 PDF 和图注，保留实际绘图值。”
 
-## 自动迭代
+## 自动推进
 
-对允许 AI 参与的任务，可以先冻结验收，再让模型反复分析、求解、实算和复验。通过后检查冻结候选和最终证据。首次启动和中断续跑的命令见 [自主迭代解题与复验](.agents/skills/math-modeling-workflow/references/iteration.md)。
+对允许 AI 承担的工作，先定验收，再循环处理当前最影响答案的问题。每轮实算并复验，选择保留、修正或回退。关键结果改变时，复查受影响的小问、图表和文稿。开发通过后对冻结候选做终验，用到保留证据时维护其独立性。 [迭代规则](.agents/skills/math-modeling-workflow/references/iteration.md)
 
-项目记忆 `PROJECT_MEMORY.md` 用于跨会话接手，保留当前进展、待办、跟踪和关键依据。模型根据这些记录和下一项决定判断是否需要联网找规则、方法或反证。 [项目记忆与外部检索](.agents/skills/math-modeling-workflow/references/project-memory-research.md)
+跨轮使用 `PROJECT_MEMORY.md` 记录进度、待办、跟踪事项和关键决策。模型根据待决问题选择复算、推导或检索。仅在规则、口径、方法或反证存在实质缺口时考虑联网。 [项目记忆与检索指南](.agents/skills/math-modeling-workflow/references/project-memory-research.md)
 
-## 内容
+需要命令行自动续跑时，可用 Python 和已配置的 Codex CLI。原命令路径在完整仓库内仍可用。 [Codex Harness 入口与续跑](harness/codex/README.md)
 
-- 审题、基线、创新、验证、写稿与交付顺序。 [主工作流](.agents/skills/math-modeling-workflow/SKILL.md)
-- 按题型选择模型与验证。 [数据、建模与验证](.agents/skills/math-modeling-workflow/references/analysis-validation.md)
-- 图表生成、摘要、指定交付件与评委复审。 [图表与论文](.agents/skills/math-modeling-workflow/references/writing-review.md)
-- 美赛、亚太杯、国赛的官方入口与获奖作品观察。 [赛事来源](.agents/skills/math-modeling-workflow/references/contest-sources.md)
-- 复制到实际工作中用的轻量记录和可选绘图配置。 [工作表](.agents/skills/math-modeling-workflow/assets/workbook.md) · [Matplotlib 样式](.agents/skills/math-modeling-workflow/assets/paper.mplstyle)
-- 不同题型的练习和复核。 [横州案例](.agents/skills/math-modeling-workflow/references/examples/hengzhou.md) · [预测与选址算例](.agents/skills/math-modeling-workflow/references/examples/other-problems.md) · [合并和复用验证](docs/reuse-review.md)
+## 练习与验证
 
-本仓库由 `math-modeling-award` 的评委复审、表单与协作经验，结合 `math-modeling-contest` 的精简任务流程、实证核对与来源调研整理而成。实赛按当届赛事与赛道的规则确定使用范围。
+- 复算预测和选址，生成配对差值、预测诊断和方案切换图，并编译含可编辑 TikZ 示意图的练习稿。 [可运行算例](examples/evidence/README.md)
+- 横州洪水案例用于练习题末交付件、共同观测分母和分类净变化。 [横州案例](.agents/skills/math-modeling-workflow/references/examples/hengzhou.md)
+- 查看美赛、亚太杯和国赛的规则入口、评委点评及公开获奖案例。实赛查当届赛道的规则和题面。 [赛事来源](.agents/skills/math-modeling-workflow/references/contest-sources.md)
+- 查看从已有技能和 MathModelAgent 借鉴的做法、改动和实测范围。 [调研与复用验证](docs/reuse-review.md)

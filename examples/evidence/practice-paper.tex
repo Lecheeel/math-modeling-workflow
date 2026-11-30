@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{graphicx}
+\usepackage[labelfont=bf,font=small]{caption}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+
+\section*{Prediction and alert decisions}
+
+The alert decision targets the next week's count. With a one-week publication
+lag, the newest available observation comes from two weeks before the target.
+We compare a latest-value baseline with a trend fixed before development review.
+
+Both methods have MAE 9 on the two final observations. With the alert rule
+$\widehat y \ge 60$, the baseline misses the Week 11 alert and the trend raises
+a false alarm in Week 12 (Figure~\ref{fig:forecast}). The choice depends on the
+relative cost of the two errors.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.91\linewidth]{figures/forecast.pdf}
+  \caption{Forecast comparison for weeks 11 and 12. Dashed guides mark equality on
+    the left and zero residual on the right. Dotted guides mark the inclusive
+    alert threshold of 60.}
+  \label{fig:forecast}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.68\linewidth]{figures/paired.pdf}
+  \caption{Trend absolute error minus baseline absolute error, paired by target
+    week. The mean difference is zero and the differences have opposite signs.
+    Each point represents one matched observation.}
+  \label{fig:paired}
+\end{figure}
+
+Figure~\ref{fig:paired} shows why mean absolute error alone cannot select the
+alert method in these cases. Two outcomes illustrate the trade-off and give
+limited evidence about future error rates.
+
+\newpage
+\section*{Site selection and mandatory coverage}
+
+One site can be opened. Site X serves A and B, with demand 40 and 35. Site Y
+serves B and C, with demand 35 and 25. Equal weights give coverage 75 for X
+and 60 for Y. Weighting C's demand by $w$ gives objective values $75$ and
+$35 + 25w$, respectively.
+
+Figure~\ref{fig:decision} shows the sampled comparison. The exact tie occurs
+at $w=(75-35)/25=1.6$. X is optimal below the tie and Y above it when both
+sites are feasible.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.83\linewidth]{figures/decision.pdf}
+  \caption{Weighted coverage of X and Y with common resources. The ring marks
+    the sampled tie at $w=1.6$, also verified by the score equations.}
+  \label{fig:decision}
+\end{figure}
+
+If C must be covered, Y is the sole feasible site. Recheck feasibility before
+scoring when the coverage requirement changes (Figure~\ref{fig:handoff}).
+
+\begin{figure}[H]
+  \centering
+  \input{decision-handoff.tex}
+  \caption{Site selection and its verification. Arrows give the calculation
+    order. The dashed arrow indicates rechecking inputs and affected results
+    after a change to mandatory coverage.}
+  \label{fig:handoff}
+\end{figure}
+
+\end{document}
