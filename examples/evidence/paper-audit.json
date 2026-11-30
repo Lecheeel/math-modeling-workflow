@@ -1,0 +1,59 @@
+{
+  "checks": [
+    {
+      "id": "forecast-baseline-mae",
+      "source": "inputs/paper-numbers.csv",
+      "where": {
+        "metric": "baseline_mae"
+      },
+      "column": "value",
+      "document": "practice-paper.txt",
+      "excerpt": "Both methods have MAE {value} on the two final observations.",
+      "decimals": 0
+    },
+    {
+      "id": "forecast-trend-mae",
+      "source": "inputs/paper-numbers.csv",
+      "where": {
+        "metric": "trend_mae"
+      },
+      "column": "value",
+      "document": "practice-paper.txt",
+      "excerpt": "Both methods have MAE {value} on the two final observations.",
+      "decimals": 0
+    },
+    {
+      "id": "unweighted-site-X",
+      "source": "inputs/paper-numbers.csv",
+      "where": {
+        "metric": "unweighted_X"
+      },
+      "column": "value",
+      "document": "practice-paper.txt",
+      "excerpt": "Equal weights give coverage {value} for X and",
+      "decimals": 0
+    },
+    {
+      "id": "unweighted-site-Y",
+      "source": "inputs/paper-numbers.csv",
+      "where": {
+        "metric": "unweighted_Y"
+      },
+      "column": "value",
+      "document": "practice-paper.txt",
+      "excerpt": "for X and {value} for Y.",
+      "decimals": 0
+    },
+    {
+      "id": "plot-switch-weight",
+      "source": "inputs/paper-numbers.csv",
+      "where": {
+        "metric": "switch_weight"
+      },
+      "column": "value",
+      "document": "practice-paper.txt",
+      "excerpt": "The switching weight is {value} when both sites are feasible.",
+      "decimals": 1
+    }
+  ]
+}

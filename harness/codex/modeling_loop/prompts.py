@@ -88,8 +88,9 @@ FULL_STEPS = {
     "final": (
         "Check the original statement and open the actual submission files. Verify every requested "
         "subquestion and separate deliverable, key results, figures, and applicable submission rules. "
-        "Verify that the submission list matches exactly what should be handed in and support files needed "
-        "for reproduction are present. A draft, placeholder, or unverified requirement calls for repair "
+        "Trace consequential numbers and conditions back to checked sources. Check the submission list "
+        "against what should be handed in and verify the supporting artifacts needed for reproduction. "
+        "A draft, placeholder, or unverified requirement calls for repair "
         "or a concrete external blocker."
     ),
 }

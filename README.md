@@ -39,7 +39,7 @@ python harness/codex/run_loop.py --workspace "../我的比赛" --full
 ## 练习与验证
 
 - 用快速筛读、技术细读和同题比较练习评审，先找关键答案，再复核值得推荐的发现。需要分数时可按题调整模拟百分表。 [评委阅读习惯与同题盲评](.agents/skills/math-modeling-paper/references/judge-reading.md) · [评分与扣分](.agents/skills/math-modeling-paper/references/review.md)
-- 复算预测和选址，生成配对差值、预测诊断和方案切换图，并编译含可编辑 TikZ 示意图的练习稿。 [可运行算例](examples/evidence/README.md)
+- 复算预测和选址，生成证据图并自检排版。用可编辑的 draw.io 或 TikZ 方法图编译练习稿，再从实际 PDF 抽查数字。 [可运行算例](examples/evidence/README.md)
 - 横州洪水案例用于练习题末交付件、共同观测分母和分类净变化。 [横州案例](.agents/skills/math-modeling-workflow/references/examples/hengzhou.md)
 - 查看美赛、亚太杯和国赛的规则入口、评委点评及公开获奖案例。实赛查当届赛道的规则和题面。 [赛事来源](.agents/skills/math-modeling-workflow/references/contest-sources.md)
 - 查看从已有技能和 MathModelAgent 借鉴的做法、改动和实测范围。 [调研与复用验证](docs/reuse-review.md)

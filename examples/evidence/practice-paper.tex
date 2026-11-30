@@ -48,9 +48,9 @@ serves B and C, with demand 35 and 25. Equal weights give coverage 75 for X
 and 60 for Y. Weighting C's demand by $w$ gives objective values $75$ and
 $35 + 25w$, respectively.
 
-Figure~\ref{fig:decision} shows the sampled comparison. The exact tie occurs
-at $w=(75-35)/25=1.6$. X is optimal below the tie and Y above it when both
-sites are feasible.
+Figure~\ref{fig:decision} shows the sampled comparison. The score equations give the tie from $75=35+25w$.
+The switching weight is 1.6 when both sites are feasible.
+X is optimal below the tie and Y above it.
 
 \begin{figure}[H]
   \centering
@@ -65,7 +65,9 @@ scoring when the coverage requirement changes (Figure~\ref{fig:handoff}).
 
 \begin{figure}[H]
   \centering
-  \input{decision-handoff.tex}
+  \IfFileExists{figures/decision-handoff.pdf}
+    {\includegraphics[width=.84\linewidth]{figures/decision-handoff.pdf}}
+    {\input{decision-handoff.tex}}
   \caption{Site selection and its verification. Arrows give the calculation
     order. The dashed arrow indicates rechecking inputs and affected results
     after a change to mandatory coverage.}

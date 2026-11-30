@@ -29,6 +29,7 @@ def parse_args():
     shared.add_argument("--format", choices=("pdf", "svg", "png"), nargs="+", default=["pdf"], dest="formats")
     shared.add_argument("--unit", default="", help="Quantity unit shown on the axes")
     shared.add_argument("--font", help="Installed Matplotlib font family for labels")
+    shared.add_argument("--audit-layout", action="store_true", help="Check text within the fixed export canvas.")
     choices = parser.add_subparsers(dest="kind", required=True)
     for kind, help_text in (
         ("paired", "matched differences"), ("forecast", "prediction and residuals on matched observations"),
@@ -49,6 +50,8 @@ def generate(args):
     import matplotlib
     matplotlib.use("Agg")
     from matplotlib import font_manager, pyplot as plt
+    from matplotlib.transforms import Bbox
+    from figure_layout import audit_layout
     from plot_views import decision_view, forecast_view, paired_view
 
     if args.kind == "decision":
@@ -79,7 +82,6 @@ def generate(args):
         "settings": {key: value for key, value in vars(args).items() if key not in ("input", "output_dir", "formats")},
         "summary": summary,
     }
-    as_json = json.dumps(metadata, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
     args.output_dir.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=args.output_dir) as temporary:
         folder = Path(temporary)
@@ -87,16 +89,26 @@ def generate(args):
             writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
             writer.writeheader()
             writer.writerows(rows)
-        (folder / record).write_text(as_json, encoding="utf-8")
         with plt.style.context(str(STYLE)):
             if args.font:
                 plt.rcParams["font.family"] = [args.font, "DejaVu Sans"]
             figure = draw(rows, summary, args)
             try:
+                bounds = "tight"
+                if args.audit_layout:
+                    report = audit_layout(figure)
+                    if report["issues"]:
+                        details = "\n".join(f"{issue['kind']}: {issue['detail']}" for issue in report["issues"])
+                        raise ValueError(f"Figure layout check failed.\n{details}")
+                    metadata["layout"] = report
+                    bounds = Bbox.from_bounds(0, 0, *report["size_inches"])
                 for name in figures:
-                    figure.savefig(folder / name, bbox_inches="tight", pad_inches=0.06)
+                    figure.savefig(folder / name, bbox_inches=bounds, pad_inches=0.06)
             finally:
                 plt.close(figure)
+        (folder / record).write_text(
+            json.dumps(metadata, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8",
+        )
         for name in names:
             (folder / name).replace(args.output_dir / name)
     print(f"Created {', '.join(names)} in {args.output_dir}.")

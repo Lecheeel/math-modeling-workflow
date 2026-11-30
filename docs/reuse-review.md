@@ -52,3 +52,16 @@ python -m unittest discover -s tests -v
 ## 单命令整题演练
 
 以混放的选址题面、需求表和工具包示例启动一次 `--full`。使用确定性 Codex 替身串接各阶段，实际整理文件、复算 75 与 60 的覆盖量，生成权重 1.6 的方案切换图并编译报告 PDF。第一次终验发现独立建议函缺失，同一次运行回到求解并编译建议函。最终从两份 PDF 复核数字和推荐，渲染检查版面，并核对交付清单、项目记忆与归档内容。重复同一命令从保存状态检查交付。真实模型长跑需要已配置凭据的 Codex CLI。 [整题命令](../harness/codex/README.md)
+
+## 图表、数模与科研证据增强
+
+先选可以独立验证的改动，再用同一组预测和选址结果从计算走到图和成稿。SciPilot 的渲染后排版检查、Research Skills 的可反驳实验和原文核对、MathModeling-skills 的跨稿件数字核对是本轮主要参照。选址验证参考运筹优化的模型与可行性检查。绘图与核对脚本依本项目输入和交付重写，使用 draw.io Desktop 验证原生方法图。 [SciPilot](https://github.com/Haojae/scipilot-figure-skill/blob/main/scripts/visual_qa.py) · [Research Skills](https://github.com/dawn2766/research-skills) · [数模一致性审计](https://github.com/zhnnky329/MathModeling-skills/blob/main/plugins/mathmodeling-skills/skills/consistency-auditor/SKILL.md) · [运筹优化 Skill](https://github.com/ShayanDarabi/operations-research-skill) · [draw.io Desktop v32.3.0](https://github.com/jgraph/drawio-desktop/releases/tag/v32.3.0)
+
+| 核验项目 | 首轮发现 | 修正或复验 |
+|---|---|---|
+| 证据图 | 植入缺字、画布外标签和重叠刻度均被找到。正常预测图中未显示的刻度一度被误判 | 按坐标轴实际显示的刻度检查。修正注入的问题后清空告警。三张正常图通过检查并导出 PDF、SVG、PNG |
+| 方法图 | draw.io 首轮渲染时反馈标签贴住决策框 | 调整标签后重新导出 PDF 和 SVG，再在双页论文中逐页核对阅读尺寸、箭头和图注 |
+| 正文数字 | 将两法共同的 MAE 从 9 写成 8 并编译，抽查报出两项不一致 | 以源结果为准更新，重新编译后两项 MAE、两站覆盖量及切换权重共五项通过 |
+| 数模与科研主张 | 初始方案 X 覆盖 75，放进必须覆盖 C 的情景后不可行。原文只支持滚动验证的时间顺序 | 候选 Y 覆盖 60 且满足硬约束。对照原文章节及数据发布时点，保留两周比较的适用边界。 [滚动预测验证原文](https://otexts.com/fpp3/tscv.html) |
+
+这些检查可以独立调用。整题运行时，先解决会改变答案的缺口，再重验受影响的图表、稿件和交付。 [复现命令](../examples/evidence/README.md)

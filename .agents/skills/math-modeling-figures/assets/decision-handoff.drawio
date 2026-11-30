@@ -1,0 +1,45 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="coverage-decision" name="Site selection">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="800" pageHeight="280">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="inputs" value="Demand and&lt;br&gt;site coverage" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=17;fillColor=#F4F7FB;strokeColor=#365C83;fontColor=#172A3E;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="32" y="30" width="184" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="feasible" value="Check mandatory&lt;br&gt;coverage" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=17;fillColor=#F4F7FB;strokeColor=#365C83;fontColor=#172A3E;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="279" y="30" width="184" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="score" value="Score feasible&lt;br&gt;sites" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=17;fillColor=#F4F7FB;strokeColor=#365C83;fontColor=#172A3E;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="526" y="30" width="184" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="verify" value="Check ties and&lt;br&gt;boundary cases" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=17;fillColor=#F4F7FB;strokeColor=#365C83;fontColor=#172A3E;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="526" y="147" width="184" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="decision" value="Recommend site&lt;br&gt;and state conditions" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=17;fillColor=#E8F2ED;strokeColor=#32775C;fontColor=#172A3E;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="279" y="147" width="184" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="check" source="inputs" target="feasible" style="html=1;endArrow=block;endFill=1;strokeColor=#405468;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rank" source="feasible" target="score" style="html=1;endArrow=block;endFill=1;strokeColor=#405468;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="recheck" source="score" target="verify" style="html=1;endArrow=block;endFill=1;strokeColor=#405468;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="choose" source="verify" target="decision" style="html=1;endArrow=block;endFill=1;strokeColor=#405468;strokeWidth=1.5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="feedback" value="If rule changes" source="decision" target="inputs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;strokeColor=#405468;strokeWidth=1.5;fontFamily=Helvetica;fontSize=15;fontColor=#172A3E;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=0.5;entryY=1;" edge="1" parent="1">
+          <mxGeometry x="-0.34" relative="1" as="geometry">
+            <mxPoint x="0" y="13" as="offset"/>
+            <Array as="points">
+              <mxPoint x="124" y="179"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
