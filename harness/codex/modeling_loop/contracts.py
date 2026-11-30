@@ -21,6 +21,12 @@ def record(**fields):
 
 SOURCE = record(url=TEXT, finding=TEXT, use=choice("adopted", "candidate", "rejected"))
 RESEARCH = record(status=choice("searched", "skipped", "unavailable"), note=TEXT, sources=array(SOURCE))
+INTAKE = record(
+    status=choice("ready", "blocked"),
+    summary=TEXT,
+    projects=array(record(root=TEXT, statement=TEXT, requirements=TEXT)),
+    research=RESEARCH,
+)
 PLAN = record(
     status=choice("ready", "blocked"),
     summary=TEXT,
@@ -30,7 +36,9 @@ PLAN = record(
     verification=TEXT,
     research=RESEARCH,
 )
-SOLUTION = record(status=choice("candidate", "blocked"), summary=TEXT, artifacts=array(TEXT), research=RESEARCH)
+SOLUTION_FIELDS = dict(status=choice("candidate", "blocked"), summary=TEXT, artifacts=array(TEXT), research=RESEARCH)
+SOLUTION = record(**SOLUTION_FIELDS)
+FULL_SOLUTION = record(**SOLUTION_FIELDS, submission=array(TEXT))
 CHECK = record(id=TEXT, status=choice("pass", "fail", "unverified"), evidence=TEXT)
 ISSUE = record(
     area=choice("scope", "data", "model", "calculation", "validation", "delivery"),

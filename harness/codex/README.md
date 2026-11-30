@@ -1,8 +1,20 @@
 # 可选 Codex Harness
 
-需要 Python 3.10+、已配置且可运行的 Codex CLI，以及本仓库的技能目录。准备包含题面、附件和 UTF-8 `brief.md` 的工作区。简述写清允许的范围、数据、需要交付的成果和已有验收条件。一问、论文复核或单图都可以作为一次运行。
+需要 Python 3.10+、可运行且已登录或配置凭据的 Codex CLI，以及本仓库的技能目录。命令从本仓库根目录运行。
 
-第一次面对混放目录时，先在可写的 Skill 会话完成材料整理和题面要求清单。在工作流仓库根目录运行下面的命令，将 `--workspace` 指向整理后的项目根。直接用已有项目时，计划会话按原路径只读盘点。 [第一次使用教程](../../docs/first-use.md)
+## 首次使用到交付
+
+把 `--workspace` 指向含原题、附件和已有材料的目录。运行会先核对当前题，在需要时整理混放材料，再按原题验收。 [第一次使用教程](../../docs/first-use.md)
+
+```text
+python harness/codex/run_loop.py --workspace "../我的比赛" --full
+```
+
+`--full` 直接使用原题和附件启动。多题同目录时，可补 `--problem "A题"`，也可用题名或文件名。相同 `--workspace` 和 `--name` 重复运行可从已保存的阶段继续。换题或更换原题版本时用新的 `--name`。到轮次上限时，可用例如 `--max-rounds 8` 增加累计预算。终验通过后，项目内的 `delivery/<name>/DELIVERY.md` 指向提交文件和支撑材料。运行状态和候选仍在命令所用目录的 `.modeling-loop/<name>/`。
+
+## 指定范围的运行
+
+已有 UTF-8 `brief.md` 时可指定要做的一问、论文复核或单图，并写明数据、交付和验收。使用 `--resume` 也可恢复已存在的任一模式。
 
 ```text
 python harness/codex/run_loop.py --workspace ../practice --brief ../practice/brief.md
@@ -11,7 +23,7 @@ python harness/codex/run_loop.py --workspace ../practice --resume --max-rounds 6
 
 ## 候选和复验
 
-先由只读会话拟定验收。每轮用可写会话生成候选，再用只读会话按相同条件独立复验。开发通过后，再用只读会话检查冻结的候选和必要的终验证据。脚本保留候选及其文件哈希、复验记录和项目记忆，普通可修问题进入下一轮。真实盲测的访问隔离由数据保管方配置。 [通用迭代规则](../../.agents/skills/math-modeling-workflow/references/iteration.md) · [Codex CLI](https://github.com/openai/codex)
+整题模式先由可写会话接手材料。计划在只读会话拟定验收。每轮用可写会话生成候选，再用只读会话按相同条件复验。开发通过后，再用只读会话检查冻结的候选和必要的终验证据。整题模式只打包审核通过并列入清单的文件。脚本保留候选及其文件哈希、复验记录和项目记忆，普通可修问题进入下一轮。真实盲测的访问隔离由数据保管方配置。 [通用迭代规则](../../.agents/skills/math-modeling-workflow/references/iteration.md) · [Codex CLI](https://github.com/openai/codex)
 
 - `--name` 对应 `.modeling-loop/<name>/`，默认 `default`。同名续跑读取 `state.json` 内的原始简述、计划和候选。发生换题或验收标准变化时，用新名字开启。
 - `--max-rounds` 是累计开发复验轮数，默认 4。连续两轮无更好候选时结束本次运行。 `--timeout-seconds` 默认 1800，按单次 Codex 调用计。
@@ -21,7 +33,7 @@ python harness/codex/run_loop.py --workspace ../practice --resume --max-rounds 6
 
 | 状态 | 含义 |
 |---|---|
-| `complete` | 开发和终验通过，查看 `accepted` 指向的交付 |
+| `complete` | 开发和终验通过。整题模式查看项目内的交付清单，其余模式查看 `accepted` 指向的候选 |
 | `blocked` | 等待必要的输入、外部复核或参赛队独立工作 |
 | `stalled` 或 `round_limit` | 保留已有较好候选和待查问题 |
 | `final_unverified` | 打开保留证据后终验未通过。继续开发需要新的独立终验 |

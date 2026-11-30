@@ -46,7 +46,7 @@ def request(phase, schema, folder, workspace, brief, policy, timeout, context):
     response_file = call_dir / "response.json"
     log = call_dir / "codex.log"
     save_json(schema_file, schema)
-    sandbox = "workspace-write" if phase == "solve" else "read-only"
+    sandbox = "workspace-write" if phase in {"intake", "solve"} else "read-only"
     if policy == "off":
         search_flags = [
             "--config", "web_search=disabled",

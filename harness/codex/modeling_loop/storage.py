@@ -39,6 +39,16 @@ def run_lock(path, *, wait=False, busy="This run is already in use."):
         yield
 
 
+def workspace_path(workspace, name):
+    relative = Path(name)
+    if relative.anchor or ".." in relative.parts or ":" in name:
+        raise LoopError(f"Path must stay inside the workspace: {name}")
+    path = workspace / relative
+    if path.resolve() != path:
+        raise LoopError(f"Use the actual path within the workspace: {name}")
+    return path
+
+
 def hash_artifacts(candidate, files):
     if not files or len(set(files)) != len(files):
         raise LoopError("A candidate needs a nonempty list of distinct artifact files.")
@@ -58,8 +68,8 @@ def hash_artifacts(candidate, files):
     return hashes
 
 
-def new_state(brief_path):
-    brief = brief_path.read_text(encoding="utf-8-sig").strip()
+def new_state(brief):
+    brief = brief.strip()
     if not brief:
         raise LoopError("The brief is empty.")
     return {

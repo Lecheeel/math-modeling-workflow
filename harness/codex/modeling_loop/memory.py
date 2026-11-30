@@ -1,5 +1,7 @@
 """Project-wide memory keeps one managed summary per named run."""
 
+import os
+from pathlib import Path
 import re
 
 from . import WORKFLOW
@@ -22,7 +24,7 @@ def update_project_memory(workspace, root, state):
     end = f"<!-- modeling-loop:{root.name}:end -->"
     status = state["status"]
     phase = state.get("phase")
-    relative = root.relative_to(workspace).as_posix()
+    relative = Path(os.path.relpath(root, workspace)).as_posix()
     lines = [
         start, f"### {root.name}", "",
         f"- 进展 `{status}`" + (f" · `{phase}`" if phase else "") + f" · 已复验 {len(state['rounds'])} 轮",
@@ -31,7 +33,10 @@ def update_project_memory(workspace, root, state):
     picked = state["accepted"] or state["best"]
     if picked:
         label = "已验收交付" if status == "complete" else "保留候选"
-        lines.append(f"- [{label}](<{relative}/{picked['folder']}/candidate>)")
+        if status == "complete" and state.get("delivery"):
+            lines.append(f"- [{label}](<delivery/{root.name}/DELIVERY.md>)")
+        else:
+            lines.append(f"- [{label}](<{relative}/{picked['folder']}/candidate>)")
         lines.append(f"- 开发复验依据 {brief_line(picked['review']['summary'])}")
     if status == "final_unverified":
         lines.append("- 待办 重新设计独立终验。")
