@@ -14,7 +14,10 @@ RESEARCH_FOCUS = {
 
 STEPS = {
     "plan": (
-        "Read the brief and original materials. Resolve consequential ambiguity using the wording, "
+        "Read the brief and original materials. Use existing project memory and requirements when available. "
+        "If they are absent, identify this problem and its inputs at their current paths. "
+        "Record the relevant paths and gaps in the plan. Keep this session read-only. "
+        "Resolve consequential ambiguity using the wording, "
         "a small counterexample or a reversible trial. Check the availability and meaning of key inputs. "
         "List every requested deliverable and a falsifiable acceptance check with a unique ID. Use at least "
         "one development check. Final reviews all checks. Assign fresh delivery-only checks to final and "

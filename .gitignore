@@ -1,4 +1,5 @@
 .modeling-loop/
 __pycache__/
 /PROJECT_MEMORY.md
+/modeling-project/
 /examples/evidence/.build/

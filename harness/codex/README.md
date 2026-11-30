@@ -2,7 +2,7 @@
 
 需要 Python 3.10+、已配置且可运行的 Codex CLI，以及本仓库的技能目录。准备包含题面、附件和 UTF-8 `brief.md` 的工作区。简述写清允许的范围、数据、需要交付的成果和已有验收条件。一问、论文复核或单图都可以作为一次运行。
 
-从本仓库运行以下命令，并替换为实际项目路径。
+第一次面对混放目录时，先在可写的 Skill 会话完成材料整理和题面要求清单。在工作流仓库根目录运行下面的命令，将 `--workspace` 指向整理后的项目根。直接用已有项目时，计划会话按原路径只读盘点。 [第一次使用教程](../../docs/first-use.md)
 
 ```text
 python harness/codex/run_loop.py --workspace ../practice --brief ../practice/brief.md
