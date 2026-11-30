@@ -1,0 +1,4 @@
+interface:
+  display_name: "数学建模竞赛工作流"
+  short_description: "按当届题面完成数学建模、数据验证、证据图表、论文写作与评委复审"
+  default_prompt: "使用 $math-modeling-workflow，按原题推进这项数学建模任务，并用可核对的结果支撑交付。"
