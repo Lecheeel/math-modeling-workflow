@@ -38,6 +38,7 @@ python harness/codex/run_loop.py --workspace "../我的比赛" --full
 
 ## 练习与验证
 
+- 2026 亚太杯 C 题赛后复盘包含非洲企鹅叫声分析、英文论文、八张图和可复算源码。 [查看 C 题案例](examples/apmcm-2026-c/)
 - 用快速筛读、技术细读和同题比较练习评审，先找关键答案，再复核值得推荐的发现。需要分数时可按题调整模拟百分表。 [评委阅读习惯与同题盲评](.agents/skills/math-modeling-paper/references/judge-reading.md) · [评分与扣分](.agents/skills/math-modeling-paper/references/review.md)
 - 复算预测和选址，生成证据图并自检排版。用可编辑的 draw.io 或 TikZ 方法图编译练习稿，再从实际 PDF 抽查数字。 [可运行算例](examples/evidence/README.md)
 - 横州洪水案例用于练习题末交付件、共同观测分母和分类净变化。 [横州案例](.agents/skills/math-modeling-workflow/references/examples/hengzhou.md)
