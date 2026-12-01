@@ -53,4 +53,8 @@ python harness/codex/run_loop.py --workspace "../我的比赛" --full
 
 有几道题时可以加 `--problem "A题"`，用题号、题名或文件名定位。终验通过后，项目内 `delivery/default/DELIVERY.md` 会指向提交文件。 [Codex Harness 用法](../harness/codex/README.md)
 
+## 4. 和队友用 GitHub 协作
+
+从实际赛题目录建仓库或继续使用该题已有的仓库。即使 `modeling-project/` 放在工作流仓库里面，也先核对 Git 显示的根目录。如果返回外层路径，先在赛题目录建立独立仓库。上传时核对该题的 GitHub 仓库地址和暂存文件。 [赛题 Git 与 GitHub 协作](../.agents/skills/math-modeling-workflow/references/project-git.md)
+
 需要了解模型怎样判定首次使用、处理移动冲突或留存交接，查看 Skill 内的操作说明。 [首次整理与项目接手](../.agents/skills/math-modeling-workflow/references/project-intake.md)

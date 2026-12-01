@@ -16,6 +16,8 @@ python harness/codex/run_loop.py --workspace "../我的比赛" --full
 
 首次启动会整理题包并定验收，随后按需计算、检索、制图和成稿。原命令重跑可续接。通过终验后，打开项目中 `delivery/default/DELIVERY.md` 查看提交文件和支撑材料。 [第一次使用教程](docs/first-use.md) · [Codex Harness 用法](harness/codex/README.md)
 
+将题目上传 GitHub 时，使用该题独立的 Git 仓库。先核对实际 Git 根和推送地址，再提交本题拟共享的成果。 [赛题 Git 与 GitHub 协作](.agents/skills/math-modeling-workflow/references/project-git.md)
+
 ## 选一个入口
 
 | 你要做什么 | Skill |

@@ -36,6 +36,10 @@ def relative(raw, field):
     return Path(*parts)
 
 
+def is_toolkit_root(path):
+    return (path / KIT_ENTRY).is_file() and (path / KIT_RUNNER).is_file()
+
+
 def inspect_path(workspace, path, *, directory=False):
     """Check existing path components and return the leaf metadata, if present."""
     parts = path.relative_to(workspace).parts
@@ -43,7 +47,7 @@ def inspect_path(workspace, path, *, directory=False):
         raise ValueError(f"Protected workflow or project path: {path}")
     parent = workspace
     for name in parts:
-        if name.casefold() in KIT_PATHS and (parent / KIT_ENTRY).is_file() and (parent / KIT_RUNNER).is_file():
+        if name.casefold() in KIT_PATHS and is_toolkit_root(parent):
             raise ValueError(f"Protected workflow or project path: {path}")
         entry = parent / name
         try:

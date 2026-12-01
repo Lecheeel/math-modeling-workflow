@@ -10,7 +10,7 @@
 python harness/codex/run_loop.py --workspace "../我的比赛" --full
 ```
 
-`--full` 直接使用原题和附件启动。多题同目录时，可补 `--problem "A题"`，也可用题名或文件名。相同 `--workspace` 和 `--name` 重复运行可从已保存的阶段继续。换题或更换原题版本时用新的 `--name`。到轮次上限时，可用例如 `--max-rounds 8` 增加累计预算。终验通过后，项目内的 `delivery/<name>/DELIVERY.md` 指向提交文件和支撑材料。运行状态和候选仍在命令所用目录的 `.modeling-loop/<name>/`。
+`--full` 直接使用原题和附件启动。多题同目录时，可补 `--problem "A题"`，也可用题名或文件名。相同 `--workspace` 和 `--name` 重复运行可从已保存的阶段继续。换题或更换原题版本时用新的 `--name`。到轮次上限时，可用例如 `--max-rounds 8` 增加累计预算。终验通过后，项目内的 `delivery/<name>/DELIVERY.md` 指向提交文件和支撑材料。运行状态和候选仍在命令所用目录的 `.modeling-loop/<name>/`。如需上传题目，在交付后从独立的赛题仓库进行 Git 操作。 [赛题 Git 与 GitHub 协作](../../.agents/skills/math-modeling-workflow/references/project-git.md)
 
 ## 指定范围的运行
 
