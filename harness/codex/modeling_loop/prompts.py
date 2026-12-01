@@ -36,6 +36,7 @@ STEPS = {
         "List every requested deliverable and a falsifiable acceptance check with a unique ID. Use at least "
         "one development check. Final reviews all checks. Assign fresh delivery-only checks to final and "
         "untouched holdout checks to reserved. Freeze definitions, information cutoffs and fair comparators. "
+        "For key evidence figures, state what the reader must see and how to verify it. "
         "Set checks for the requested scope. If scope authorization or an indispensable dependency is unresolved, "
         "report the concrete gap and what is feasible with the materials."
     ),
@@ -43,6 +44,8 @@ STEPS = {
         "Choose the highest-impact open issue and a discriminating check. Analyze, compute, verify locally "
         "and produce the requested deliverables. Start with a checkable baseline. Consider a different route "
         "when the current one stalls. Preserve the frozen checks and evidence roles. Use development evidence. "
+        "Choose raw observation views or schematics based on source material when they answer a reader's question. "
+        "Compare viable layouts when they affect interpretation and inspect chosen figures at their final size. "
         "Refresh dependent answers, figures, text and recommendations when upstream results change. "
         "Work under the candidate directory and list every file required to deliver or reproduce the result, "
         "including reused candidate files. Keep source data, previous candidates and runner records intact. "
@@ -59,7 +62,8 @@ STEPS = {
     ),
     "final": (
         "Audit the frozen candidate and applicable final-only evidence. Check the original requirements, "
-        "actual deliverables, reproducibility, key numbers and submission format as relevant. Set "
+        "actual deliverables, reproducibility, key numbers and submission format as relevant. Verify that key "
+        "figures and tables show the required comparison clearly at their final size. Set "
         "used_reserved_evidence to true if any reserved material or outcome was inspected. Mark any unopened "
         "reserved check as unverified. Keep this audit read-only. Report repair for actionable gaps and blocked "
         "when an external dependency prevents a required check."

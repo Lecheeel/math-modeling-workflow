@@ -8,7 +8,7 @@ import unittest
 
 SCRIPTS = Path(__file__).resolve().parents[1] / ".agents" / "skills" / "math-modeling-figures" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
-from plot_inputs import decision, forecast, paired, read_rows
+from plot_inputs import decision, forecast, observations, paired, read_rows
 
 
 class PlotInputTests(unittest.TestCase):
@@ -37,6 +37,23 @@ class PlotInputTests(unittest.TestCase):
             path.write_text('id,baseline,candidate\na,1,"2\n', encoding="utf-8")
             with self.assertRaises(csv.Error):
                 read_rows(path, "id", ("baseline", "candidate"))
+
+    def test_observations_preserve_empty_groups_and_measured_zero(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "raw.csv"
+            path.write_text("group,level\nA,NA\nA,\nB,0\nB,12.5\nB, NA \n", encoding="utf-8")
+            rows, _ = read_rows(path, "group", ("level",), missing={"", "NA"})
+        records, summary = observations(rows, "group", "level")
+        self.assertEqual([row["source_record"] for row in records], [1, 2, 3, 4, 5])
+        self.assertEqual([row["value"] for row in records], [None, None, 0, 12.5, None])
+        self.assertEqual(summary["groups"], {
+            "A": {"observed": 0, "missing": 2, "total": 2},
+            "B": {"observed": 2, "missing": 1, "total": 3},
+        })
+
+    def test_observations_require_at_least_one_measurement(self):
+        with self.assertRaisesRegex(ValueError, "no observed numerical values"):
+            observations([{"group": "A", "level": None}], "group", "level")
 
     def test_forecast_equal_mae_and_inclusive_cutoff(self):
         rows = [

@@ -31,6 +31,28 @@ class FigureLayoutTests(unittest.TestCase):
         figure.set_layout_engine("constrained")
         self.assertEqual(audit_layout(figure)["status"], "pass")
 
+    def test_observations_display_labels_and_counts_without_drawing_a_missing_point(self):
+        from types import SimpleNamespace
+
+        from matplotlib import pyplot as plt
+
+        from figure_layout import audit_layout
+        from plot_inputs import observations
+        from plot_views import observations_view
+
+        rows, summary = observations([
+            {"group": "A", "value": None}, {"group": "B", "value": 0.0},
+        ], "group", "value")
+        args = SimpleNamespace(group_label={"A": "Group A"}, value_label="Reading", value="value", unit="Hz")
+        figure = observations_view(rows, summary, args)
+        self.addCleanup(plt.close, figure)
+        axes = figure.axes[0]
+        self.assertEqual([label.get_text() for label in axes.get_xticklabels()], ["Group A\n0/1", "B\n1/1"])
+        self.assertEqual([label.get_text() for label in axes.texts], ["No measurements"])
+        self.assertEqual(len(axes.collections), 1)
+        self.assertEqual(axes.collections[0].get_offsets()[0, 1], 0.0)
+        self.assertEqual(audit_layout(figure)["status"], "pass")
+
     def test_layout_defects_are_found_and_clear_after_repair(self):
         from figure_layout import audit_layout
 

@@ -1,8 +1,9 @@
-"""Draw three evidence views with Matplotlib."""
+"""Draw evidence views with Matplotlib."""
 
 from itertools import cycle
 
 import matplotlib.pyplot as plt
+import numpy as np
 
 
 COLORS = ("#0072B2", "#D55E00", "#009E73", "#CC79A7", "#595959")
@@ -64,6 +65,37 @@ def forecast_view(rows, summary, args):
     for ax in (parity, errors):
         ax.set_xlabel(quantity("Observed", args.unit))
     fig.legend(handles=handles, loc="outside lower center", ncols=len(handles))
+    return fig
+
+
+def observations_view(rows, summary, args):
+    groups = summary["groups"]
+    values = {label: [] for label in groups}
+    for row in rows:
+        if row["value"] is not None:
+            values[row["group"]].append(row["value"])
+
+    fig, ax = plt.subplots(figsize=(max(5.9, 0.92 * len(groups)), 3.35), layout="constrained")
+    rng = np.random.default_rng(523)
+    for position, sample in enumerate(values.values(), start=1):
+        if not sample:
+            ax.text(position, 0.5, "No measurements", transform=ax.get_xaxis_transform(),
+                    ha="center", va="center", color="0.38", fontsize=9)
+            continue
+        offsets = rng.uniform(-0.16, 0.16, len(sample))
+        ax.boxplot(sample, positions=[position], widths=0.45, showfliers=False, manage_ticks=False,
+                   boxprops={"color": "0.35"}, whiskerprops={"color": "0.35"},
+                   capprops={"color": "0.35"}, medianprops={"color": "0.16"}, zorder=3)
+        ax.scatter(position + offsets, sample, s=22, color=COLORS[0], alpha=0.72,
+                   edgecolors="white", linewidths=0.35, zorder=4)
+    labels = [
+        f"{args.group_label.get(group, group)}\n{counts['observed']}/{counts['total']}"
+        for group, counts in groups.items()
+    ]
+    ax.set_xticks(range(1, len(groups) + 1), labels)
+    ax.set_xlim(0.5, len(groups) + 0.5)
+    ax.set_xlabel("Group (measured / total)")
+    ax.set_ylabel(quantity(args.value_label or args.value, args.unit))
     return fig
 
 

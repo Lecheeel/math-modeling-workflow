@@ -1,4 +1,4 @@
-"""Read a result CSV and compute the values represented by each plot."""
+"""Read a CSV and compute the values represented by each plot."""
 
 import csv
 from hashlib import sha256
@@ -7,7 +7,7 @@ from math import isfinite
 from statistics import fmean
 
 
-def read_rows(path, key, fields):
+def read_rows(path, key, fields, *, missing=()):
     content = path.read_bytes()
     rows = csv.DictReader(io.StringIO(content.decode("utf-8-sig"), newline=""), strict=True)
     headers = rows.fieldnames or []
@@ -20,9 +20,13 @@ def read_rows(path, key, fields):
         label = row[key].strip()
         if not label:
             raise ValueError(f"Empty {key} on CSV line {rows.line_num}.")
+        values = {field: row[field].strip() for field in fields}
         data.append({
             key: label,
-            **{field: number(row[field], field, rows.line_num) for field in fields},
+            **{
+                field: None if value in missing else number(value, field, rows.line_num)
+                for field, value in values.items()
+            },
         })
     if not data:
         raise ValueError("The CSV contains no data rows.")
@@ -76,6 +80,20 @@ def forecast(rows, threshold):
             result["false_alarms"] = sum(row["observed"] < threshold <= row[method] for row in rows)
         summary[method] = result
     return summary
+
+
+def observations(rows, group, value):
+    records = []
+    counts = {}
+    for index, row in enumerate(rows, start=1):
+        label, measured = row[group], row[value]
+        records.append({"source_record": index, "group": label, "value": measured})
+        counts_for_group = counts.setdefault(label, {"observed": 0, "missing": 0, "total": 0})
+        counts_for_group["total"] += 1
+        counts_for_group["missing" if measured is None else "observed"] += 1
+    if not any(group_counts["observed"] for group_counts in counts.values()):
+        raise ValueError("The selected column has no observed numerical values. Report its coverage.")
+    return records, {"group_column": group, "value_column": value, "groups": dict(sorted(counts.items()))}
 
 
 def decision(rows, direction):
